@@ -1,0 +1,31 @@
+The site should focus on houses and land in Nepal, using units like "dhur" for area and NPR for currency. Use FastAPI for the backend API to handle data operations securely and efficiently. For the frontend, use React.js with Tailwind CSS for a responsive, modern UI. Include an admin backend panel (also in React) for managing listings. Key features:
+
+Backend (FastAPI):
+Set up a RESTful API with endpoints for CRUD operations on properties (houses/land).
+Use SQLAlchemy with SQLite/PostgreSQL for the database. Define models for Properties (fields: id, title, type [house/land], description, price [NPR], area [dhur], bedrooms, bathrooms, built_year, location_district, location_ward, location_tole, location_city, province, country='Nepal', amenities [JSON list], media_urls [list of image URLs], contact_phone, posted_by, views, created_at).
+Authentication: JWT-based for users/admins. Endpoints for login/signup.
+File uploads: Endpoint to upload images/media for properties (store in a folder or S3-like service; return URLs).
+Search endpoint: GET /properties with query params for district, ward, min_price, max_price. Support filtering and pagination.
+Other endpoints: GET /properties/{id} for details, POST /properties for adding (admin only), PUT/DELETE for editing/removing.
+
+Frontend (React.js):
+Homepage: Hero banner with scenic image, tabs for Sale/Rent. Search bar with dropdowns for district (e.g., Chitwan, Bagmati), ward (1-30), and a budget slider (using React Slider component, range NPR 0-10Cr).
+Property listings: Grid of cards showing thumbnail, title, key specs (beds, baths, area), price, location. Fetch from API.
+Detailed page: Show full specs in a table/list, image gallery (carousel with zoom), description, location map (integrate Leaflet.js for simple pins), view count.
+WhatsApp integration: On detail page, button "Contact Seller" that redirects to whatsapp://send?phone={contact_phone}&text=Inquiry about {title}.
+User features: Favorites (local storage or API), inquiry form that emails/SMS via backend.
+Responsiveness: Mobile-friendly with Tailwind.
+
+Admin Backend (React Dashboard):
+Separate route (/admin) with login protection.
+Dashboard: List all properties with edit/delete buttons.
+Add/Edit form: Inputs for all property fields, multi-file upload for media (preview images), rich text editor for description (e.g., React Quill).
+Analytics: Simple views/inquiries count per property.
+User management: Approve listings if needed.
+
+General:
+Multi-language: Basic support for English/Nepali (use i18n).
+SEO: Add meta tags, schema.org for properties.
+Security: Validate inputs, rate limiting on API.
+Deployment: Instructions for running locally (uvicorn for FastAPI, vite for React) and deploying to Vercel/Heroku.
+Start with MVP: Core listing/search/add, then add extras.
