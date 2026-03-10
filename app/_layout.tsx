@@ -15,6 +15,7 @@ import { ErrorBoundary } from "@/components/ErrorBoundary";
 import { queryClient } from "@/lib/query-client";
 import { PropertyProvider } from "@/context/PropertyContext";
 import { LanguageProvider } from "@/context/LanguageContext";
+import { AboutProvider } from "@/context/AboutContext";
 
 SplashScreen.preventAutoHideAsync();
 
@@ -24,6 +25,13 @@ function RootLayoutNav() {
       <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
       <Stack.Screen
         name="property/[id]"
+        options={{
+          headerShown: false,
+          presentation: "card",
+        }}
+      />
+      <Stack.Screen
+        name="about"
         options={{
           headerShown: false,
           presentation: "card",
@@ -53,13 +61,15 @@ export default function RootLayout() {
     <ErrorBoundary>
       <QueryClientProvider client={queryClient}>
         <LanguageProvider>
-          <PropertyProvider>
-            <GestureHandlerRootView>
-              <KeyboardProvider>
-                <RootLayoutNav />
-              </KeyboardProvider>
-            </GestureHandlerRootView>
-          </PropertyProvider>
+          <AboutProvider>
+            <PropertyProvider>
+              <GestureHandlerRootView>
+                <KeyboardProvider>
+                  <RootLayoutNav />
+                </KeyboardProvider>
+              </GestureHandlerRootView>
+            </PropertyProvider>
+          </AboutProvider>
         </LanguageProvider>
       </QueryClientProvider>
     </ErrorBoundary>

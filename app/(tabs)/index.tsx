@@ -19,6 +19,7 @@ import { useProperties } from "@/context/PropertyContext";
 import { useLanguage } from "@/context/LanguageContext";
 import { PropertyCard } from "@/components/PropertyCard";
 import { formatNPR } from "@/shared/types";
+import { useAbout } from "@/context/AboutContext";
 
 const HERO_IMAGE = "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1200";
 
@@ -30,6 +31,7 @@ export default function HomeScreen() {
   const insets = useSafeAreaInsets();
   const { properties, isLoading } = useProperties();
   const { t, toggleLanguage, language } = useLanguage();
+  const { about } = useAbout();
   const [listingTab, setListingTab] = useState<"sale" | "rent">("sale");
   const [searchText, setSearchText] = useState("");
   const [selectedDistrict, setSelectedDistrict] = useState("");
@@ -71,12 +73,17 @@ export default function HomeScreen() {
         {/* Header row */}
         <View style={styles.headerRow}>
           <View>
-            <Text style={styles.appName}>GharJaamin</Text>
+            <Text style={styles.appName}>{about.companyName || "GharJaamin"}</Text>
             <Text style={styles.appSubtitle}>घरजमिन</Text>
           </View>
-          <Pressable onPress={toggleLanguage} style={styles.langBtn}>
-            <Text style={styles.langBtnText}>{language === "en" ? "नेपाली" : "EN"}</Text>
-          </Pressable>
+          <View style={styles.headerActions}>
+            <Pressable onPress={() => router.push("/about")} style={styles.iconBtn} hitSlop={8}>
+              <Ionicons name="information-circle-outline" size={24} color="#fff" />
+            </Pressable>
+            <Pressable onPress={toggleLanguage} style={styles.langBtn}>
+              <Text style={styles.langBtnText}>{language === "en" ? "नेपाली" : "EN"}</Text>
+            </Pressable>
+          </View>
         </View>
 
         {/* Hero text */}
@@ -198,6 +205,19 @@ const styles = StyleSheet.create({
     color: "rgba(255,255,255,0.7)",
     fontSize: 12,
     fontFamily: "Inter_400Regular",
+  },
+  headerActions: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 10,
+  },
+  iconBtn: {
+    width: 36,
+    height: 36,
+    borderRadius: 18,
+    backgroundColor: "rgba(255,255,255,0.15)",
+    alignItems: "center",
+    justifyContent: "center",
   },
   langBtn: {
     backgroundColor: "rgba(255,255,255,0.2)",

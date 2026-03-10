@@ -16,7 +16,8 @@ A polished mobile app for browsing and listing houses and land in Nepal, built w
 - **Property Detail** — Image gallery carousel, specs table, amenities, location details, WhatsApp contact button, call button, view counter
 - **Add Listing** — Full form with property type/listing type selector, image picker, district/province selector, amenities checkboxes
 - **Favorites** — Heart-saved properties persisted with AsyncStorage
-- **Admin Panel** — Password-protected (password: `nepal2025`), manage all listings, toggle featured, delete listings, stats dashboard
+- **Admin Panel** — Password-protected (password: `nepal2025`), two tabs: Listings (manage/feature/delete) and About Page (edit all company content)
+- **About Screen** — Company info page (hero image, description, mission, services, contact, social links) reachable via ⓘ button on home screen
 - **Multi-language** — English/Nepali toggle on home screen
 
 ## Nepal-Specific Details
@@ -35,7 +36,8 @@ A polished mobile app for browsing and listing houses and land in Nepal, built w
 ## App Structure
 ```
 app/
-  _layout.tsx           — Root layout, providers
+  _layout.tsx           — Root layout, providers (QueryClient, Language, About, Property)
+  about.tsx             — About Us screen (user-facing company info)
   (tabs)/
     _layout.tsx         — NativeTabs (iOS 26 liquid glass) / Classic Tabs
     index.tsx           — Home screen
@@ -53,6 +55,7 @@ components/
 context/
   PropertyContext.tsx   — Properties CRUD + favorites
   LanguageContext.tsx   — EN/NE i18n
+  AboutContext.tsx      — About page content (admin-editable, AsyncStorage backed)
 
 shared/
   types.ts              — Property types, Nepal districts, formatters
