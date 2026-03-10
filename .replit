@@ -1,8 +1,24 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 entrypoint = "README.md"
 modules = ["nodejs-22"]
 
 [nix]
 channel = "stable-24_05"
+packages = ["iproute2"]
 
 [deployment]
 deploymentTarget = "cloudrun"
