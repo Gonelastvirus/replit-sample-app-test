@@ -1,15 +1,13 @@
-import React, { useState, useCallback } from "react";
+import React, { useState } from "react";
 import {
   View,
   Text,
   StyleSheet,
   ScrollView,
   Pressable,
-  TextInput,
-  FlatList,
   useColorScheme,
   Platform,
-  Dimensions,
+  useWindowDimensions,
 } from "react-native";
 import { Image } from "expo-image";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
@@ -20,13 +18,12 @@ import Colors from "@/constants/colors";
 import { useProperties } from "@/context/PropertyContext";
 import { useLanguage } from "@/context/LanguageContext";
 import { PropertyCard } from "@/components/PropertyCard";
-import { Property, NEPAL_DISTRICTS, formatNPR } from "@/shared/types";
-
-const { width } = Dimensions.get("window");
+import { formatNPR } from "@/shared/types";
 
 const HERO_IMAGE = "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1200";
 
 export default function HomeScreen() {
+  const { width } = useWindowDimensions();
   const colorScheme = useColorScheme();
   const isDark = colorScheme === "dark";
   const C = isDark ? Colors.dark : Colors.light;

@@ -6,7 +6,7 @@ import {
   FlatList,
   useColorScheme,
   Platform,
-  Dimensions,
+  useWindowDimensions,
 } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Ionicons } from "@expo/vector-icons";
@@ -15,9 +15,8 @@ import { useProperties } from "@/context/PropertyContext";
 import { useLanguage } from "@/context/LanguageContext";
 import { PropertyCard } from "@/components/PropertyCard";
 
-const { width } = Dimensions.get("window");
-
 export default function FavoritesScreen() {
+  const { width } = useWindowDimensions();
   const colorScheme = useColorScheme();
   const isDark = colorScheme === "dark";
   const C = isDark ? Colors.dark : Colors.light;
